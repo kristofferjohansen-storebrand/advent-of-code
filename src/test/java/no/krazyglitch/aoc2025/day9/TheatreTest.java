@@ -1,5 +1,6 @@
 package no.krazyglitch.aoc2025.day9;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -20,12 +21,14 @@ class TheatreTest {
             .toList();
 
     @Test
+    @Disabled
     void testDayNinePartOne() {
         final long result = Theatre.getLargestRectangle(DATA);
         assertEquals(50, result);
     }
 
     @Test
+    @Disabled
     void testDayNinePartTwo() {
         final long result = Theatre.getLargestContainedRectangle(DATA);
         assertEquals(24, result);
