@@ -1,12 +1,11 @@
 package no.krazyglitch.aoc2015.day12;
 
-import com.fasterxml.jackson.core.JsonFactory;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import no.krazyglitch.util.FileUtil;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
 import java.time.LocalDateTime;
 
 import static no.krazyglitch.util.DateUtils.getMillisSince;
@@ -46,7 +45,7 @@ public class JsonExplorer {
             } else if (child.isArray()) {
                 sum += scrapeJSONObjectForIntegers(child);
             } else if (child.isValueNode()) {
-                sum += child.asInt();
+                sum += child.asInt(0);
             }
         }
 
@@ -63,7 +62,7 @@ public class JsonExplorer {
             } else if (child.isArray()) {
                 sum += scrapeJSONObjectForIntegersButIgnoreRed(child);
             } else if (child.isValueNode()) {
-                sum += child.asInt();
+                sum += child.asInt(0);
             }
         }
 
@@ -73,11 +72,10 @@ public class JsonExplorer {
     private static JsonNode parseJson(final String data) {
         try {
             final ObjectMapper mapper = new ObjectMapper();
-            final JsonFactory factory = mapper.getFactory();
-            final JsonParser parser = factory.createParser(data);
+            final JsonParser parser = mapper.createParser(data);
 
             return mapper.readTree(parser);
-        } catch (final IOException exc) {
+        } catch (final JacksonException exc) {
             throw new RuntimeException(exc);
         }
     }
